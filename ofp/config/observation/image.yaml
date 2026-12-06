@@ -1,0 +1,14 @@
+name: image
+# Author correction: RGB does not use self-guidance or null-condition dropout.
+guidance_weight: 0.0
+condition_dropout: 0.0
+qkv_bias: false
+qk_norm: false
+# Author-confirmed retained RGB augmentation.
+augmentation:
+  crop_ratio: 0.95
+  rotation: 5.0
+  brightness: 0.3
+  contrast: 0.4
+  saturation: 0.5
+  hue: 0.08

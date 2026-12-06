@@ -1,0 +1,21 @@
+# Additional dependencies for Adroit/DexArt; installed by setup_sim.sh.
+setuptools==69.5.1
+wheel==0.43.0
+sapien==2.2.1
+Cython==0.29.35
+termcolor
+open3d==0.18.0
+transforms3d==0.4.2
+trimesh==4.4.3
+scipy>=1.10,<1.15
+matplotlib
+Pillow
+imageio
+imageio-ffmpeg
+opencv-python==4.8.1.78
+patchelf==0.17.2.0
+cloudpickle
+tqdm
+ninja
+iopath
+fvcore

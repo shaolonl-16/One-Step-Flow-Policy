@@ -1,0 +1,7 @@
+name: pointcloud
+# Author-confirmed final configuration: 64 FPS tokens per observation frame.
+num_tokens: 64
+guidance_weight: 0.05
+condition_dropout: 0.1
+qkv_bias: true
+qk_norm: true

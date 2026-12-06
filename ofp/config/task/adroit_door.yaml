@@ -1,0 +1,8 @@
+name: adroit_door
+suite: adroit
+env_name: door
+action_dim: 28
+state_dim: 24
+num_points: 512
+num_demos: 10
+max_steps: 300

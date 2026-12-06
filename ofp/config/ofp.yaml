@@ -1,0 +1,77 @@
+defaults:
+  - task: adroit_door
+  - observation: pointcloud
+  - _self_
+
+seed: 0
+run_dir: outputs/ofp/${task.name}/${observation.name}/seed${seed}
+resume: false
+
+data:
+  path: data/${task.name}_expert.zarr
+  num_demos: ${task.num_demos}
+  selection_seed: 0
+
+policy:
+  horizon: 8
+  n_obs_steps: 2
+  n_action_steps: 4
+  num_inference_steps: 1
+  warm_start_time: 0.15
+  model:
+    depth: 12
+    heads: 8
+    dim: 768
+    time_dim: 128
+    attention_dropout: 0.0
+    qkv_bias: ${observation.qkv_bias}
+    qk_norm: ${observation.qk_norm}
+  loss:
+    consistency_fraction: 0.2
+    guidance_fraction: 0.1
+    guidance_weight: ${observation.guidance_weight}
+    condition_dropout: ${observation.condition_dropout}
+    flow_time_distribution: beta
+    consistency_time_distribution: beta
+    beta_alpha: 1.0
+    beta_beta: 1.5
+    interval_logit_mean: -0.2
+    interval_logit_std: 1.0
+    min_interval: 0.01
+    # Author-confirmed: rho = 0.025 + 0.975 * (1 - step / total_steps)^8.
+    contraction_power: 8.0
+    contraction_floor: 0.025
+
+training:
+  device: cuda:0
+  num_epochs: 3000
+  batch_size: 64
+  num_workers: 4
+  gradient_accumulate_every: 1
+  max_grad_norm: null
+  lr: 1.0e-4
+  betas: [0.95, 0.999]
+  weight_decay: 1.0e-6
+  lr_warmup_steps: 500
+  ema_power: 0.75
+  ema_max_decay: 0.9999
+  checkpoint_every: 50
+  log_every: 50
+  # For interruption/resume tests; does not change the planned LR/rho schedule.
+  stop_after_epoch: null
+
+evaluation:
+  enabled: true
+  every: 50
+  episodes: 20
+  seed: 10000
+  split: seen
+  top_k: 5
+  save_top_k: true
+
+hydra:
+  run:
+    dir: ${run_dir}
+  job:
+    chdir: false
+  output_subdir: null

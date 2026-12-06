@@ -1,0 +1,8 @@
+name: dexart_faucet
+suite: dexart
+env_name: faucet
+action_dim: 22
+state_dim: 32
+num_points: 1024
+num_demos: 100
+max_steps: 50

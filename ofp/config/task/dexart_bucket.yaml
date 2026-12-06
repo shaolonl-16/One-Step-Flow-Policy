@@ -1,0 +1,8 @@
+name: dexart_bucket
+suite: dexart
+env_name: bucket
+action_dim: 22
+state_dim: 33
+num_points: 1024
+num_demos: 100
+max_steps: 50
