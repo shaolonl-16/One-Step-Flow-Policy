@@ -3,7 +3,7 @@
 Training and evaluation code for **One-Step Flow Policy: Self-Distillation for Fast Visuomotor Policies**.
 This reconstruction builds on ManiFlow and supports the seven Adroit/DexArt tasks with RGB and point-cloud observations.
 
-[Project page](https://shaolonl-16.github.io/OFP/) · [Paper](OFP_arxiv.pdf) · [Installation](docs/OFP_INSTALL.md)
+[Project page](https://shaolonl-16.github.io/OFP/) · [Paper](https://arxiv.org/pdf/2603.12480) · [Installation](docs/OFP_INSTALL.md)
 
 [![Overview of One-Step Flow Policy](assets/overview.png)](assets/overview.pdf)
 
